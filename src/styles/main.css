@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* 全局樣式 */
+:root {
+  --immersive-bg: #0a0a0a;
+  --immersive-glow: #1a1a2e;
+  --immersive-accent: #4a90a4;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 沉浸模式專用樣式 */
+.immersive-mode {
+  background-color: var(--immersive-bg);
+  color: white;
+  min-height: 100vh;
+}
+
+/* 呼吸圈動畫 */
+.breathing-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--immersive-accent) 0%, transparent 70%);
+  opacity: 0.5;
+  transition: all 0.3s ease;
+}
+
+.breathing-circle.inhale {
+  animation: breathIn 4s ease-in-out forwards;
+}
+
+.breathing-circle.exhale {
+  animation: breathOut 6s ease-in-out forwards;
+}
+
+@keyframes breathIn {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes breathOut {
+  0% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+}
+
+/* 大播放按鈕 */
+.big-play-button {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.big-play-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.big-play-button:active {
+  transform: scale(0.95);
+}
+
+/* 音量滑桿 */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 評分元件 */
+.rating-scale {
+  display: flex;
+  gap: 8px;
+}
+
+.rating-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rating-dot.active {
+  background: var(--immersive-accent);
+  border-color: var(--immersive-accent);
+}
+
+.rating-dot:hover {
+  border-color: var(--immersive-accent);
+}
+
+/* 卡片樣式 */
+.insight-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+/* 輸入框 */
+.immersive-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: white;
+  width: 100%;
+  font-size: 16px;
+}
+
+.immersive-input:focus {
+  outline: none;
+  border-color: var(--immersive-accent);
+}
+
+.immersive-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* 按鈕 */
+.btn-primary {
+  background: var(--immersive-accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 自定義 Tailwind 顏色 */
+.bg-immersive-accent {
+  background-color: var(--immersive-accent);
+}
+
+.text-immersive-accent {
+  color: var(--immersive-accent);
+}
+
+.border-immersive-accent {
+  border-color: var(--immersive-accent);
+}

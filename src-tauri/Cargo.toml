@@ -1,0 +1,61 @@
+[package]
+name = "life-heart"
+version = "0.1.0"
+description = "沉浸式 AI 心靈課程 - 自我覺察應用"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "life_heart_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri 核心
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# 非同步運行時
+tokio = { version = "1", features = ["full"] }
+
+# 資料庫
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# 音訊播放（MVP 階段暫不使用，由前端處理）
+# rodio = "0.19"
+
+# OpenAI TTS API
+async-openai = "0.27"
+
+# SHA256 快取鍵
+sha2 = "0.10"
+
+# 錯誤處理
+thiserror = "1"
+anyhow = "1"
+
+# 日誌
+log = "0.4"
+env_logger = "0.11"
+
+# 非同步 trait
+async-trait = "0.1"
+
+# UUID 生成
+uuid = { version = "1", features = ["v4"] }
+
+# 時間處理
+chrono = { version = "0.4", features = ["serde"] }
+
+# Base64 編碼
+base64 = "0.22"
+

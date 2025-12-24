@@ -1,0 +1,247 @@
+{
+  "id": "self_awareness_30min",
+  "title": "自我覺察 30 分鐘",
+  "description": "完整的自我覺察體驗，深度探索內心",
+  "duration_minutes": 30,
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "scene_type": "narration",
+      "content": "把注意力放回你自己。接下來 30 分鐘，你不需要解決任何事。",
+      "duration_seconds": 20,
+      "music_cue": {
+        "action": "fade_in",
+        "track": "ambient_soft.mp3",
+        "fade_duration_ms": 5000
+      }
+    },
+    {
+      "id": "s2_posture",
+      "scene_type": "narration",
+      "content": "找一個舒服的姿勢。你可以坐著，也可以躺著。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure",
+      "scene_type": "narration",
+      "content": "雜念出現也沒關係。我們只是看見它。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_intro",
+      "scene_type": "breathing",
+      "content": "吸氣，數到 4。吐氣，數到 6。",
+      "duration_seconds": 120,
+      "music_cue": null
+    },
+    {
+      "id": "s5_body_intro",
+      "scene_type": "narration",
+      "content": "從身體開始。你不需要改變它，只要掃描。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s6_body_face",
+      "scene_type": "narration",
+      "content": "注意額頭、眼周、下顎，有沒有用力？",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s7_body_chest",
+      "scene_type": "narration",
+      "content": "胸口與腹部的起伏。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s8_body_limbs",
+      "scene_type": "narration",
+      "content": "肩、手臂、手掌。你感覺到什麼？",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s9_body_prompt",
+      "scene_type": "prompt",
+      "content": "身體最明顯的感覺是什麼？緊、麻、熱、重、還是空？",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_body",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 90,
+      "music_cue": null
+    },
+    {
+      "id": "s11_emotion_intro",
+      "scene_type": "narration",
+      "content": "情緒不是問題，它是訊號。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s12_emotion_color",
+      "scene_type": "prompt",
+      "content": "如果它有顏色，像什麼？",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s13_emotion_location",
+      "scene_type": "prompt",
+      "content": "如果它在身體有位置，在哪裡？",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s14_emotion_name",
+      "scene_type": "narration",
+      "content": "給它一個最接近的字就好。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s15_emotion_reassure",
+      "scene_type": "narration",
+      "content": "不需要很準，接近就好。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s16_silence_emotion",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 120,
+      "music_cue": null
+    },
+    {
+      "id": "s17_thought_intro",
+      "scene_type": "narration",
+      "content": "把念頭當成河流，你坐在岸邊看它。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s18_thought_label",
+      "scene_type": "narration",
+      "content": "每個念頭出現，只貼標籤：計畫、擔心、回憶、評價、比較。",
+      "duration_seconds": 25,
+      "music_cue": null
+    },
+    {
+      "id": "s19_thought_return",
+      "scene_type": "narration",
+      "content": "你只要回到：我正在想。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s20_silence_thought",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 75,
+      "music_cue": null
+    },
+    {
+      "id": "s21_need_intro",
+      "scene_type": "narration",
+      "content": "情緒通常在提醒一個需求。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s22_need_question",
+      "scene_type": "prompt",
+      "content": "問自己：我現在最需要的是什麼？",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s23_need_options",
+      "scene_type": "narration",
+      "content": "休息、被理解、界線、安全、掌控、被肯定……",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s24_silence_need",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 60,
+      "music_cue": null
+    },
+    {
+      "id": "s25_insight_intro",
+      "scene_type": "narration",
+      "content": "把剛剛看到的整理成一句話。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s26_insight_template1",
+      "scene_type": "narration",
+      "content": "你可以用：我發現我其實在某件事，我需要某樣東西。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s27_insight_template2",
+      "scene_type": "narration",
+      "content": "或：我一直在某件事，因為我很在乎某樣東西。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s28_silence_insight",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 90,
+      "music_cue": null
+    },
+    {
+      "id": "s29_insight_stuck",
+      "scene_type": "narration",
+      "content": "如果卡住，先寫：我不知道，但我感覺某種感覺。也可以。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s30_action_intro",
+      "scene_type": "narration",
+      "content": "下一步最小的行動是什麼？小到 2 分鐘能做。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s31_action_examples",
+      "scene_type": "narration",
+      "content": "喝水、伸展 30 秒、把那句話寫下來、發一則簡短訊息……",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s32_closure",
+      "scene_type": "narration",
+      "content": "你不需要一次改完人生。你只要做一小步。",
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s33_end",
+      "scene_type": "narration",
+      "content": "深吸一口氣……吐氣。課程結束。",
+      "duration_seconds": 20,
+      "music_cue": {
+        "action": "fade_out",
+        "track": null,
+        "fade_duration_ms": 8000
+      }
+    }
+  ]
+}
