@@ -9,7 +9,18 @@
       "Bash(cargo check:*)",
       "Bash(npm run build:*)",
       "Bash(curl:*)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(set ANDROID_HOME=C:UsersUserAppDataLocalAndroidSdk)",
+      "Bash(set ANDROID_SDK_ROOT=C:UsersUserAppDataLocalAndroidSdk:*)",
+      "Bash(set NDK_HOME=C:UsersUserAppDataLocalAndroidSdkndk29.0.14206865)",
+      "Bash(set JAVA_HOME:*)",
+      "Bash(rustup target add:*)",
+      "Bash(npm run tauri:*)",
+      "Bash(cargo build:*)",
+      "Bash(cmd.exe /c buildapk.bat)",
+      "Bash(cmd.exe /c \"D:\\\\lifeup\\\\life_heart\\\\buildapk.bat\")",
+      "Bash(ANDROID_HOME=\"C:/Users/User/AppData/Local/Android/Sdk\" JAVA_HOME=\"C:/Program Files/Eclipse Adoptium/jdk-21.0.7.6-hotspot\" ./gradlew:*)",
+      "Bash(unzip:*)"
     ]
   }
 }

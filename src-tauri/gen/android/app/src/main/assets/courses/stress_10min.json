@@ -1,0 +1,338 @@
+{
+  "id": "stress_10min",
+  "title": "壓力釋放 10 分鐘",
+  "description": "快速釋放壓力，找回內在平靜",
+  "duration_minutes": 10,
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "scene_type": "narration",
+      "content": "停下來。接下來 10 分鐘，讓壓力有個出口。",
+      "duration_seconds": 10,
+      "music_cue": {
+        "action": "fade_in",
+        "track": "ambient_soft.mp3",
+        "fade_duration_ms": 3000
+      }
+    },
+    {
+      "id": "s1_intro_expand",
+      "scene_type": "narration",
+      "content": "你不需要做任何事，只需要在這裡。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture",
+      "scene_type": "narration",
+      "content": "找一個舒服的姿勢。你可以坐著，也可以躺著。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture_expand",
+      "scene_type": "narration",
+      "content": "讓身體放鬆，肩膀自然下沉。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure",
+      "scene_type": "narration",
+      "content": "壓力不是敵人。它只是在提醒你什麼。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure_expand",
+      "scene_type": "narration",
+      "content": "讓我們一起聽聽它想說什麼。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_1",
+      "scene_type": "breathing",
+      "content": "深吸一口氣，想像把緊繃吸進來。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide",
+      "scene_type": "narration",
+      "content": "讓呼吸帶走一點緊繃。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_2",
+      "scene_type": "breathing",
+      "content": "吐氣，讓它流走。每一次吐氣都是一次釋放。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_final",
+      "scene_type": "narration",
+      "content": "很好，你的身體知道如何放鬆。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s5_body_scan",
+      "scene_type": "narration",
+      "content": "掃描你的身體。壓力藏在哪裡？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s5_body_scan_expand",
+      "scene_type": "prompt",
+      "content": "肩膀？胸口？胃？還是頭？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s6_body_prompt",
+      "scene_type": "prompt",
+      "content": "那個部位現在是什麼感覺？緊、重、熱、還是悶？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s6_body_expand",
+      "scene_type": "narration",
+      "content": "不用改變它，只是觀察。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s7_guide",
+      "scene_type": "narration",
+      "content": "允許自己休息一下。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s8_stress_intro",
+      "scene_type": "narration",
+      "content": "如果這個壓力能說話，它會說什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s8_stress_expand",
+      "scene_type": "narration",
+      "content": "壓力只是訊號，不是命令。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s9_stress_prompt",
+      "scene_type": "prompt",
+      "content": "「我擔心……」「我害怕……」「我必須……」哪一句最接近？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_1",
+      "scene_type": "narration",
+      "content": "讓呼吸帶走一點緊繃。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_2",
+      "scene_type": "narration",
+      "content": "你的身體知道如何放鬆。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_need_intro",
+      "scene_type": "narration",
+      "content": "壓力背後通常有個需求。問自己：我現在最需要什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_need_expand",
+      "scene_type": "narration",
+      "content": "壓力是信使，它帶來重要的訊息。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s12_need_options",
+      "scene_type": "narration",
+      "content": "休息、掌控感、被支持、界線、還是允許自己不完美？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_guide",
+      "scene_type": "narration",
+      "content": "你的需求是正當的。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_intro",
+      "scene_type": "narration",
+      "content": "整理成一句話。你可以用：我的壓力在提醒我，我需要……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_expand",
+      "scene_type": "narration",
+      "content": "不需要完美，先從一個想法開始。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_1",
+      "scene_type": "narration",
+      "content": "信任你內在的智慧。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_2",
+      "scene_type": "narration",
+      "content": "讓洞見自然浮現。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_intro",
+      "scene_type": "narration",
+      "content": "現在能做的最小一步是什麼？小到 2 分鐘能完成。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_expand",
+      "scene_type": "narration",
+      "content": "一個小小的行動，就是改變的開始。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_examples",
+      "scene_type": "narration",
+      "content": "站起來伸展、喝杯水、把一件事延後、或說一聲「我需要休息」。",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_expand",
+      "scene_type": "narration",
+      "content": "照顧自己不是自私，而是必要。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure",
+      "scene_type": "narration",
+      "content": "壓力會來，也會走。你不需要現在解決一切。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure_expand",
+      "scene_type": "narration",
+      "content": "你已經做得很好了。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end",
+      "scene_type": "narration",
+      "content": "深吸一口氣……吐氣。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end_final",
+      "scene_type": "narration",
+      "content": "課程結束。帶著這份放鬆，繼續前進。",
+      "duration_seconds": 12,
+      "music_cue": {
+        "action": "fade_out",
+        "track": null,
+        "fade_duration_ms": 5000
+      }
+    }
+  ]
+}

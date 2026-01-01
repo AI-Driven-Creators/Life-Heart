@@ -38,11 +38,12 @@ const intervalOptions = [
   { value: 60, label: '60 秒' },
 ];
 
-const musicOptions = [
-  { value: 'ambient', label: '氛圍' },
-  { value: 'piano', label: '鋼琴' },
-  { value: 'nature', label: '自然' },
-];
+// 背景音樂選項（暫時隱藏）
+// const musicOptions = [
+//   { value: 'ambient', label: '氛圍' },
+//   { value: 'piano', label: '鋼琴' },
+//   { value: 'nature', label: '自然' },
+// ];
 
 const durationOptions: { value: 10 | 30; label: string }[] = [
   { value: 10, label: '10 分鐘' },
@@ -166,8 +167,8 @@ function goBack() {
         </div>
       </div>
 
-      <!-- 音樂 -->
-      <div>
+      <!-- 音樂（暫時隱藏）-->
+      <!-- <div>
         <label class="text-white/70 text-sm block mb-3">背景音樂</label>
         <div class="flex gap-3">
           <button
@@ -184,7 +185,7 @@ function goBack() {
             {{ option.label }}
           </button>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- 開始按鈕 -->

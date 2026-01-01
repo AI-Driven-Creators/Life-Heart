@@ -1,0 +1,338 @@
+{
+  "id": "goal_10min",
+  "title": "目標聚焦 10 分鐘",
+  "description": "快速連結內在動機，找到下一步",
+  "duration_minutes": 10,
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "scene_type": "narration",
+      "content": "目標不只是任務。它連結著你真正在乎的事。",
+      "duration_seconds": 10,
+      "music_cue": {
+        "action": "fade_in",
+        "track": "ambient_soft.mp3",
+        "fade_duration_ms": 3000
+      }
+    },
+    {
+      "id": "s1_intro_expand",
+      "scene_type": "narration",
+      "content": "今天，我們一起來看看那個目標的深層意義。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture",
+      "scene_type": "narration",
+      "content": "找一個舒服的姿勢。你可以坐著，也可以躺著。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture_expand",
+      "scene_type": "narration",
+      "content": "讓身體放鬆，肩膀自然下沉。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure",
+      "scene_type": "narration",
+      "content": "不管進度如何，你已經在路上了。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure_expand",
+      "scene_type": "narration",
+      "content": "這就是最重要的一步。",
+      "duration_seconds": 5,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_1",
+      "scene_type": "breathing",
+      "content": "深吸一口氣，讓思緒沉澱。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide",
+      "scene_type": "narration",
+      "content": "繼續保持這個節奏，感受呼吸的流動。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_2",
+      "scene_type": "breathing",
+      "content": "吐氣，放鬆。讓每一次呼吸帶走一點緊繃。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_3",
+      "scene_type": "narration",
+      "content": "很好，保持這份平靜。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s5_goal_intro",
+      "scene_type": "narration",
+      "content": "想到你的目標。它可以是一個專案、一個改變、或一個方向。",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s5_goal_expand",
+      "scene_type": "narration",
+      "content": "不需要完美定義，只要一個大概的輪廓就好。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s6_goal_prompt",
+      "scene_type": "prompt",
+      "content": "達成這個目標時，你會是什麼感覺？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s6_goal_prompt_expand",
+      "scene_type": "prompt",
+      "content": "是自由、滿足、驕傲，還是平靜？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s7_guide",
+      "scene_type": "narration",
+      "content": "讓這份感受在心中慢慢擴散開來。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s8_why_intro",
+      "scene_type": "narration",
+      "content": "這個目標為什麼對你重要？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s8_why_expand",
+      "scene_type": "narration",
+      "content": "往更深的層次看一看。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s9_why_prompt",
+      "scene_type": "prompt",
+      "content": "它連結著什麼？成長、自由、安全、認同、還是意義？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_1",
+      "scene_type": "narration",
+      "content": "慢慢讓答案浮現，不用著急。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_2",
+      "scene_type": "narration",
+      "content": "信任你內在的智慧，它知道方向。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_block_intro",
+      "scene_type": "narration",
+      "content": "有什麼讓你卡住？是外在的阻礙，還是內在的聲音？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_block_expand",
+      "scene_type": "narration",
+      "content": "不用評判，只是觀察。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s12_block_prompt",
+      "scene_type": "prompt",
+      "content": "那個聲音在說什麼？「太難了」「不可能」「我不夠好」？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_guide",
+      "scene_type": "narration",
+      "content": "每一個想法都是線索。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_intro",
+      "scene_type": "narration",
+      "content": "整理成一句話。你可以用：我想要這個目標，因為……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_expand",
+      "scene_type": "narration",
+      "content": "不需要完美，先從一個想法開始。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_1",
+      "scene_type": "narration",
+      "content": "目標會在對的時候變得清晰。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_2",
+      "scene_type": "narration",
+      "content": "讓洞見自然浮現。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_intro",
+      "scene_type": "narration",
+      "content": "現在能做的最小一步是什麼？小到 2 分鐘能完成。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_expand",
+      "scene_type": "narration",
+      "content": "一個小小的開始，就是改變的起點。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_examples",
+      "scene_type": "narration",
+      "content": "列出第一步、打開那個文件、發一則訊息、或訂一個時間。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_examples_expand",
+      "scene_type": "narration",
+      "content": "具體、簡單、可執行。",
+      "duration_seconds": 6,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure",
+      "scene_type": "narration",
+      "content": "目標不用一次到位。每一小步都在累積。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure_expand",
+      "scene_type": "narration",
+      "content": "你已經在路上了，這就是最重要的。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end",
+      "scene_type": "narration",
+      "content": "深吸一口氣……吐氣。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end_final",
+      "scene_type": "narration",
+      "content": "課程結束。帶著這份清晰，繼續前進。",
+      "duration_seconds": 12,
+      "music_cue": {
+        "action": "fade_out",
+        "track": null,
+        "fade_duration_ms": 5000
+      }
+    }
+  ]
+}

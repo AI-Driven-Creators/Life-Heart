@@ -1,6 +1,8 @@
 use tauri::State;
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use crate::AppState;
+use std::path::PathBuf;
+use log::{info, error};
 
 /// 設置語音音量
 #[tauri::command]
@@ -71,56 +73,100 @@ pub struct AudioState {
 
 /// 獲取背景音樂檔案列表
 #[tauri::command]
-pub async fn get_music_files() -> Result<Vec<String>, String> {
+pub async fn get_music_files(state: State<'_, AppState>) -> Result<Vec<String>, String> {
+    info!("[Audio] get_music_files called");
+    info!("[Audio] resource_dir: {:?}", state.resource_dir);
+
     // 嘗試多個可能的路徑
-    let possible_dirs = vec![
-        "assets/music",
-        "src-tauri/assets/music",
-        "../assets/music",
-        "D:/lifeup/life_heart/src-tauri/assets/music",
+    let mut possible_dirs: Vec<String> = vec![
+        "assets/music".to_string(),
+        "src-tauri/assets/music".to_string(),
+        "../assets/music".to_string(),
     ];
 
-    for dir in &possible_dirs {
-        if let Ok(entries) = std::fs::read_dir(dir) {
-            let mut files: Vec<String> = entries
-                .filter_map(|e| e.ok())
-                .filter(|e| {
-                    e.path()
-                        .extension()
-                        .map(|ext| ext.to_string_lossy().to_lowercase() == "mp3")
-                        .unwrap_or(false)
-                })
-                .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
-                .collect();
+    // 添加 resource_dir 路徑（Android 上的 assets）
+    if let Some(ref resource_dir) = state.resource_dir {
+        possible_dirs.insert(0, resource_dir.join("music").to_string_lossy().to_string());
+    }
 
-            if !files.is_empty() {
-                files.sort();  // 按名稱排序
-                println!("Found {} music files in {}", files.len(), dir);
-                return Ok(files);
+    for dir in &possible_dirs {
+        let dir_path = std::path::Path::new(dir);
+        let exists = dir_path.exists();
+        info!("[Audio] Checking music dir: {}, exists: {}", dir, exists);
+
+        if !exists {
+            continue;
+        }
+
+        match std::fs::read_dir(dir) {
+            Ok(entries) => {
+                let mut files: Vec<String> = entries
+                    .filter_map(|e| e.ok())
+                    .filter(|e| {
+                        e.path()
+                            .extension()
+                            .map(|ext| ext.to_string_lossy().to_lowercase() == "mp3")
+                            .unwrap_or(false)
+                    })
+                    .filter_map(|e| e.file_name().to_str().map(|s| s.to_string()))
+                    .collect();
+
+                if !files.is_empty() {
+                    files.sort();  // 按名稱排序
+                    info!("[Audio] Found {} music files in {}", files.len(), dir);
+                    return Ok(files);
+                }
+            }
+            Err(e) => {
+                error!("[Audio] Failed to read dir {}: {}", dir, e);
             }
         }
     }
 
-    println!("No music files found in any directory");
+    error!("[Audio] No music files found in any directory, tried: {:?}", possible_dirs);
     Ok(vec![])
 }
 
 /// 獲取音樂檔案資料 (base64)
 #[tauri::command]
-pub async fn get_music_file_data(filename: String) -> Result<String, String> {
-    let possible_paths = vec![
-        format!("assets/music/{}", filename),
-        format!("src-tauri/assets/music/{}", filename),
-        format!("../assets/music/{}", filename),
-        format!("D:/lifeup/life_heart/src-tauri/assets/music/{}", filename),
+pub async fn get_music_file_data(filename: String, state: State<'_, AppState>) -> Result<String, String> {
+    info!("[Audio] get_music_file_data called for: {}", filename);
+    info!("[Audio] resource_dir: {:?}", state.resource_dir);
+
+    let mut possible_paths: Vec<PathBuf> = vec![
+        PathBuf::from(format!("assets/music/{}", filename)),
+        PathBuf::from(format!("src-tauri/assets/music/{}", filename)),
+        PathBuf::from(format!("../assets/music/{}", filename)),
     ];
 
+    // 添加 resource_dir 路徑（Android 上的 assets）
+    if let Some(ref resource_dir) = state.resource_dir {
+        possible_paths.insert(0, resource_dir.join("music").join(&filename));
+    }
+
     for path in &possible_paths {
-        if let Ok(data) = std::fs::read(path) {
-            println!("Loaded music file: {} ({} bytes)", path, data.len());
-            return Ok(STANDARD.encode(&data));
+        let exists = path.exists();
+        info!("[Audio] Trying path: {:?}, exists: {}", path, exists);
+
+        if !exists {
+            continue;
+        }
+
+        match std::fs::read(path) {
+            Ok(data) => {
+                info!("[Audio] Successfully loaded: {:?} ({} bytes)", path, data.len());
+                return Ok(STANDARD.encode(&data));
+            }
+            Err(e) => {
+                error!("[Audio] Failed to read {:?}: {}", path, e);
+            }
         }
     }
 
-    Err(format!("Music file not found: {}", filename))
+    let err_msg = format!(
+        "Music file not found: {}. Tried paths: {:?}. resource_dir: {:?}",
+        filename, possible_paths, state.resource_dir
+    );
+    error!("[Audio] {}", err_msg);
+    Err(err_msg)
 }

@@ -1,0 +1,345 @@
+{
+  "id": "self_awareness_10min",
+  "title": "自我覺察 10 分鐘",
+  "description": "快速的自我覺察練習，適合忙碌時刻",
+  "duration_minutes": 10,
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "scene_type": "narration",
+      "content": "把注意力放回你自己。",
+      "duration_seconds": 8,
+      "music_cue": {
+        "action": "fade_in",
+        "track": "ambient_soft.mp3",
+        "fade_duration_ms": 3000
+      }
+    },
+    {
+      "id": "s1_intro_expand",
+      "scene_type": "narration",
+      "content": "接下來 10 分鐘，你不需要解決任何事。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture",
+      "scene_type": "narration",
+      "content": "找一個舒服的姿勢。你可以坐著，也可以躺著。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture_expand",
+      "scene_type": "narration",
+      "content": "讓身體放鬆，肩膀自然下沉。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure",
+      "scene_type": "narration",
+      "content": "雜念出現也沒關係。我們只是看見它。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure_expand",
+      "scene_type": "narration",
+      "content": "觀察，不評判。",
+      "duration_seconds": 6,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_1",
+      "scene_type": "breathing",
+      "content": "深吸一口氣，慢慢吐出來。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide",
+      "scene_type": "narration",
+      "content": "讓呼吸帶來平靜。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_2",
+      "scene_type": "breathing",
+      "content": "繼續呼吸，讓身體放鬆。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_final",
+      "scene_type": "narration",
+      "content": "很好，保持這份覺察。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s5_body_scan",
+      "scene_type": "narration",
+      "content": "從身體開始。你不需要改變它，只要掃描。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s5_body_scan_expand",
+      "scene_type": "narration",
+      "content": "注意額頭、眼周、下顎，有沒有用力？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s6_body_prompt",
+      "scene_type": "prompt",
+      "content": "身體最明顯的感覺是什麼？緊、麻、熱、重、還是空？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s6_body_expand",
+      "scene_type": "narration",
+      "content": "好奇地看著，像看雲飄過。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s7_guide",
+      "scene_type": "narration",
+      "content": "你不等於你的念頭。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s7_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s8_emotion_intro",
+      "scene_type": "narration",
+      "content": "情緒不是問題，它是訊號。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s8_emotion_expand",
+      "scene_type": "prompt",
+      "content": "如果它有顏色，像什麼？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s9_emotion_prompt",
+      "scene_type": "prompt",
+      "content": "給它一個最接近的字就好。不需要很準，接近就好。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_1",
+      "scene_type": "narration",
+      "content": "每個感受都值得被看見。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s10_guide_2",
+      "scene_type": "narration",
+      "content": "觀察，不評判。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_need_intro",
+      "scene_type": "narration",
+      "content": "情緒通常在提醒一個需求。問自己：我現在最需要的是什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s11_need_expand",
+      "scene_type": "narration",
+      "content": "情緒是信使，它帶來重要的訊息。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s12_need_options",
+      "scene_type": "narration",
+      "content": "休息、被理解、界線、安全、掌控、被肯定……",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s12_need_expand",
+      "scene_type": "narration",
+      "content": "你的需求是正當的。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_guide",
+      "scene_type": "narration",
+      "content": "信任你內在的智慧。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s13_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_intro",
+      "scene_type": "narration",
+      "content": "把剛剛看到的整理成一句話。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s14_insight_expand",
+      "scene_type": "narration",
+      "content": "你可以用：我發現我其實在某件事，我需要某樣東西。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_1",
+      "scene_type": "narration",
+      "content": "讓洞見自然浮現。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_guide_2",
+      "scene_type": "narration",
+      "content": "好奇地看著，像看雲飄過。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_intro",
+      "scene_type": "narration",
+      "content": "下一步最小的行動是什麼？小到 2 分鐘能做。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s16_action_expand",
+      "scene_type": "narration",
+      "content": "一個小小的行動，就是覺察的延續。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_examples",
+      "scene_type": "narration",
+      "content": "喝水、伸展 30 秒、把那句話寫下來、發一則簡短訊息……",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s17_action_expand",
+      "scene_type": "narration",
+      "content": "具體、簡單、可執行。",
+      "duration_seconds": 6,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure",
+      "scene_type": "narration",
+      "content": "你不需要一次改完人生。你只要做一小步。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s18_closure_expand",
+      "scene_type": "narration",
+      "content": "覺察本身就是一種療癒。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end",
+      "scene_type": "narration",
+      "content": "深吸一口氣……吐氣。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s19_end_final",
+      "scene_type": "narration",
+      "content": "課程結束。帶著這份覺察，繼續前進。",
+      "duration_seconds": 12,
+      "music_cue": {
+        "action": "fade_out",
+        "track": null,
+        "fade_duration_ms": 5000
+      }
+    }
+  ]
+}

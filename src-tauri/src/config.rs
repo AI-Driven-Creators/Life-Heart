@@ -26,38 +26,42 @@ fn default_model() -> String {
 
 impl Config {
     /// 從 config.toml 載入配置
-    /// 優先順序: 1. 當前目錄 2. app_data_dir
-    pub fn load(app_data_dir: &PathBuf) -> Self {
+    /// 優先順序: 1. 當前目錄 2. resource_dir 3. app_data_dir
+    pub fn load(app_data_dir: &PathBuf, resource_dir: Option<&PathBuf>) -> Self {
         // 優先從當前工作目錄載入（開發時方便）
         let local_config = PathBuf::from("config.toml");
-        let config_path = if local_config.exists() {
-            local_config
-        } else {
-            app_data_dir.join("config.toml")
-        };
 
-        if config_path.exists() {
-            match std::fs::read_to_string(&config_path) {
-                Ok(content) => {
-                    match toml::from_str(&content) {
-                        Ok(config) => {
-                            println!("Config: Loaded from {:?}", config_path);
-                            return config;
-                        }
-                        Err(e) => {
-                            eprintln!("Config: Failed to parse config.toml: {}", e);
+        // 嘗試的路徑順序
+        let paths_to_try: Vec<PathBuf> = vec![
+            local_config,
+            resource_dir.map(|p| p.join("config.toml")).unwrap_or_default(),
+            app_data_dir.join("config.toml"),
+        ];
+
+        for config_path in paths_to_try.iter().filter(|p| !p.as_os_str().is_empty()) {
+            if config_path.exists() {
+                match std::fs::read_to_string(config_path) {
+                    Ok(content) => {
+                        match toml::from_str(&content) {
+                            Ok(config) => {
+                                println!("Config: Loaded from {:?}", config_path);
+                                return config;
+                            }
+                            Err(e) => {
+                                eprintln!("Config: Failed to parse {:?}: {}", config_path, e);
+                            }
                         }
                     }
-                }
-                Err(e) => {
-                    eprintln!("Config: Failed to read config.toml: {}", e);
+                    Err(e) => {
+                        eprintln!("Config: Failed to read {:?}: {}", config_path, e);
+                    }
                 }
             }
-        } else {
-            println!("Config: No config.toml found at {:?}, using defaults", config_path);
-            // 創建範例配置文件
-            Self::create_example_config(&config_path);
         }
+
+        println!("Config: No config.toml found, using defaults");
+        // 創建範例配置文件到 app_data_dir
+        Self::create_example_config(&app_data_dir.join("config.toml"));
 
         Config::default()
     }

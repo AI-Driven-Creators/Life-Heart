@@ -30,11 +30,16 @@ let gainNode: GainNode | null = null;
 const musicFiles = ref<string[]>([]);
 const currentMusicIndex = ref(0);
 let musicAudio: HTMLAudioElement | null = null;
+let musicUrl: string | null = null;
+
+// 音訊解鎖狀態（Android WebView 需要）
+let audioUnlocked = false;
 
 // 課程資訊
 const courseId = computed(() => {
+  const topic = route.query.topic as string || 'self_awareness';
   const duration = parseInt(route.query.duration as string) || 10;
-  return duration === 30 ? 'self_awareness_30min' : 'self_awareness_10min';
+  return `${topic}_${duration}min`;
 });
 
 // 格式化時間
@@ -42,6 +47,15 @@ function formatTime(seconds: number): string {
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
   return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+// base64 轉 Uint8Array（清理空白字元，避免雜訊）
+function base64ToUint8Array(b64: string): Uint8Array {
+  const cleaned = b64.replace(/\s/g, '');
+  const bin = atob(cleaned);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
 
 // 剩餘時間
@@ -55,51 +69,73 @@ function initAudioContext() {
     audioContext = new AudioContext();
     gainNode = audioContext.createGain();
     gainNode.connect(audioContext.destination);
-    gainNode.gain.value = voiceVolume.value;
   }
+}
+
+// 確保音訊已解鎖（Android WebView 需要手勢觸發）
+async function ensureAudioUnlocked() {
+  initAudioContext();
+  if (!audioContext || !gainNode) return;
+
+  // Android WebView 常見：context 被政策暫停
+  if (audioContext.state !== 'running') {
+    await audioContext.resume();
+  }
+
+  // 播一個極短靜音 buffer，避免某些 WebView 仍鎖住
+  if (!audioUnlocked) {
+    const buf = audioContext.createBuffer(1, 1, audioContext.sampleRate);
+    const src = audioContext.createBufferSource();
+    src.buffer = buf;
+    src.connect(gainNode);
+    src.start(0);
+    audioUnlocked = true;
+  }
+
+  console.log('[audio] unlocked, state=', audioContext.state);
 }
 
 // 播放 base64 音訊
 async function playBase64Audio(base64Audio: string): Promise<void> {
-  return new Promise(async (resolve, reject) => {
-    try {
-      initAudioContext();
-      if (!audioContext || !gainNode) {
-        reject(new Error('AudioContext not initialized'));
-        return;
-      }
+  await ensureAudioUnlocked();
+  if (!audioContext || !gainNode) throw new Error('audioContext not ready');
 
-      // 停止當前播放
-      stopCurrentAudio();
-
-      // 解碼 base64 到 ArrayBuffer
-      const binaryString = atob(base64Audio);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-
-      // 解碼音訊數據
-      const audioBuffer = await audioContext.decodeAudioData(bytes.buffer);
-
-      // 建立音源
-      currentSource = audioContext.createBufferSource();
-      currentSource.buffer = audioBuffer;
-      currentSource.connect(gainNode);
-
-      // 播放結束時 resolve
-      currentSource.onended = () => {
-        currentSource = null;
-        resolve();
-      };
-
-      // 開始播放
-      currentSource.start(0);
-    } catch (error) {
-      console.error('Audio playback error:', error);
-      reject(error);
+  try {
+    // 停掉前一段
+    if (currentSource) {
+      try { currentSource.stop(); } catch { /* ignore */ }
+      currentSource.disconnect();
+      currentSource = null;
     }
-  });
+
+    const bytes = base64ToUint8Array(base64Audio);
+
+    // decodeAudioData 有些環境對同一個 ArrayBuffer 會出問題，slice 一份較穩
+    const audioBuffer = await audioContext.decodeAudioData(bytes.buffer.slice(0));
+
+    currentSource = audioContext.createBufferSource();
+    currentSource.buffer = audioBuffer;
+    currentSource.connect(gainNode);
+
+    // 設定音量
+    gainNode.gain.value = voiceVolume.value;
+
+    return new Promise((resolve) => {
+      if (currentSource) {
+        currentSource.onended = () => {
+          currentSource = null;
+          resolve();
+        };
+        currentSource.start(0);
+      } else {
+        resolve();
+      }
+    });
+
+  } catch (e) {
+    console.error('[TTS] playBase64Audio failed', e, 'state=', audioContext.state);
+    throw e;
+  }
 }
 
 // 停止當前音訊
@@ -131,6 +167,9 @@ async function loadMusicFiles() {
 async function playMusicTrack(index: number) {
   if (musicFiles.value.length === 0) return;
 
+  // 確保音訊解鎖
+  await ensureAudioUnlocked();
+
   // 確保索引在範圍內（循環）
   const trackIndex = index % musicFiles.value.length;
   currentMusicIndex.value = trackIndex;
@@ -140,11 +179,29 @@ async function playMusicTrack(index: number) {
     console.log(`Loading music track: ${filename}`);
     const base64Data = await invoke<string>('get_music_file_data', { filename });
 
-    // 停止當前音樂
-    stopMusic();
+    // 清理上一首
+    if (musicAudio) {
+      musicAudio.onended = null;
+      musicAudio.onerror = null;
+      musicAudio.pause();
+      musicAudio.src = '';
+      musicAudio.load();
+      musicAudio = null;
+    }
+    if (musicUrl) {
+      URL.revokeObjectURL(musicUrl);
+      musicUrl = null;
+    }
 
-    // 建立新的 Audio 元素
-    musicAudio = new Audio(`data:audio/mp3;base64,${base64Data}`);
+    // 使用 Blob URL + audio/mpeg（Android WebView 不吃 data:audio/mp3）
+    const bytes = base64ToUint8Array(base64Data);
+    const blob = new Blob([bytes], { type: 'audio/mpeg' });
+    musicUrl = URL.createObjectURL(blob);
+
+    musicAudio = new Audio(musicUrl);
+    musicAudio.preload = 'auto';
+    // @ts-ignore（某些 TS 設定會抱怨）
+    musicAudio.playsInline = true;
     musicAudio.volume = musicVolume.value;
 
     // 當音樂結束時播放下一首
@@ -155,17 +212,18 @@ async function playMusicTrack(index: number) {
     };
 
     musicAudio.onerror = (e) => {
-      console.error('Music playback error:', e);
+      console.error('[BGM] playback error:', e);
       // 嘗試播放下一首
       if (isPlaying.value && !isPaused.value) {
         setTimeout(() => playMusicTrack(currentMusicIndex.value + 1), 1000);
       }
     };
 
-    await musicAudio.play();
+    const p = musicAudio.play();
+    if (p) await p;
     console.log(`Playing music: ${filename}`);
   } catch (e) {
-    console.error('Failed to play music:', e);
+    console.error('[BGM] play failed:', e);
   }
 }
 
@@ -180,9 +238,18 @@ async function startMusic() {
 // 停止背景音樂
 function stopMusic() {
   if (musicAudio) {
+    // 先移除事件監聽器，避免 src = '' 觸發 onerror
+    musicAudio.onended = null;
+    musicAudio.onerror = null;
     musicAudio.pause();
     musicAudio.src = '';
+    musicAudio.load();
     musicAudio = null;
+  }
+  // 清理 Blob URL 避免記憶體洩漏
+  if (musicUrl) {
+    URL.revokeObjectURL(musicUrl);
+    musicUrl = null;
   }
 }
 
@@ -312,9 +379,11 @@ async function togglePlayPause() {
     // 繼續背景音樂
     resumeMusic();
   } else if (isPlaying.value) {
-    // 暫停
-    await invoke('pause_course');
+    // 暫停 - 先更新本地狀態，確保計時器立即停止
     isPaused.value = true;
+
+    // 再調用後端
+    await invoke('pause_course');
 
     // 暫停音訊
     stopCurrentAudio();
@@ -450,6 +519,13 @@ async function exitCourse() {
 }
 
 onMounted(() => {
+  // 綁定手勢解鎖（Android WebView 需要）
+  const unlock = () =>
+    ensureAudioUnlocked().catch((e) => console.error('[audio] unlock failed', e));
+
+  window.addEventListener('pointerdown', unlock, { once: true });
+  window.addEventListener('touchend', unlock, { once: true });
+
   // 自動開始課程
   startCourse();
 });

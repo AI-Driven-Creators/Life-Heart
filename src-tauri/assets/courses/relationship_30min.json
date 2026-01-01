@@ -1,0 +1,618 @@
+{
+  "id": "relationship_30min",
+  "title": "關係釐清 30 分鐘",
+  "description": "深度探索關係議題，找到連結方式",
+  "duration_minutes": 30,
+  "scenes": [
+    {
+      "id": "s1_intro",
+      "scene_type": "narration",
+      "content": "關係裡的感受，值得被好好看見。",
+      "duration_seconds": 10,
+      "music_cue": {
+        "action": "fade_in",
+        "track": "ambient_soft.mp3",
+        "fade_duration_ms": 5000
+      }
+    },
+    {
+      "id": "s1_intro_expand",
+      "scene_type": "narration",
+      "content": "接下來 30 分鐘，專注於你自己。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture",
+      "scene_type": "narration",
+      "content": "找一個舒服的姿勢。你可以坐著，也可以躺著。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s2_posture_expand",
+      "scene_type": "narration",
+      "content": "讓身體完全放鬆，肩膀自然下沉。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure",
+      "scene_type": "narration",
+      "content": "不管發生什麼，你的感受都是真實的，都值得被聽見。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s3_reassure_expand",
+      "scene_type": "narration",
+      "content": "這裡沒有對錯，只有理解和接納。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_1",
+      "scene_type": "breathing",
+      "content": "吸氣，數到 4。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide_1",
+      "scene_type": "narration",
+      "content": "讓呼吸帶走一點緊繃。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_2",
+      "scene_type": "breathing",
+      "content": "吐氣，數到 6。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide_2",
+      "scene_type": "narration",
+      "content": "讓心慢慢安靜下來。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_3",
+      "scene_type": "breathing",
+      "content": "繼續這個節奏。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_guide_3",
+      "scene_type": "narration",
+      "content": "感受身體逐漸放鬆。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_4",
+      "scene_type": "breathing",
+      "content": "保持呼吸，準備進入下一階段。",
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s4_breathing_final",
+      "scene_type": "narration",
+      "content": "很好，保持這份平靜與開放。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s5_person_intro",
+      "scene_type": "narration",
+      "content": "想到那個人，或那段關係。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s5_person_expand",
+      "scene_type": "narration",
+      "content": "讓他們的面容自然浮現在心中。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s6_person_image",
+      "scene_type": "prompt",
+      "content": "第一個浮現的畫面是什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s6_person_image_expand",
+      "scene_type": "prompt",
+      "content": "一個場景、一句話、還是一個表情？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s7_person_body",
+      "scene_type": "narration",
+      "content": "想到這個畫面，身體有什麼反應？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s7_person_body_expand",
+      "scene_type": "prompt",
+      "content": "胸口？胃？喉嚨？",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s8_person_feeling",
+      "scene_type": "prompt",
+      "content": "那個感覺是什麼？緊、悶、酸、還是空？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s8_person_feeling_expand",
+      "scene_type": "narration",
+      "content": "不用分析，只是感受。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s9_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s9_guide_1",
+      "scene_type": "narration",
+      "content": "讓這個人的面容在心中慢慢浮現。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s9_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s9_guide_2",
+      "scene_type": "narration",
+      "content": "感受你們之間的連結。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s9_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s9_guide_3",
+      "scene_type": "narration",
+      "content": "允許情緒自由流動。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_emotion_intro",
+      "scene_type": "narration",
+      "content": "在這段關係裡，你常常感覺什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s10_emotion_expand",
+      "scene_type": "narration",
+      "content": "讓情緒自然浮現，不用評判。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s11_emotion_options",
+      "scene_type": "narration",
+      "content": "委屈、憤怒、失望、孤單、被忽略、不被理解……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s11_emotion_expand",
+      "scene_type": "narration",
+      "content": "哪一個最接近你現在的感覺？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s12_emotion_name",
+      "scene_type": "prompt",
+      "content": "給它一個最接近的字。不需要很準，接近就好。",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s13_emotion_reassure",
+      "scene_type": "narration",
+      "content": "這個情緒，你壓了多久了？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s13_emotion_expand",
+      "scene_type": "narration",
+      "content": "它終於有機會被看見了。",
+      "duration_seconds": 7,
+      "music_cue": null
+    },
+    {
+      "id": "s14_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 25,
+      "music_cue": null
+    },
+    {
+      "id": "s14_guide_1",
+      "scene_type": "narration",
+      "content": "讓這份情緒在這裡停留一下。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s14_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 25,
+      "music_cue": null
+    },
+    {
+      "id": "s14_guide_2",
+      "scene_type": "narration",
+      "content": "不需要改變它，只是看著它。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s14_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 25,
+      "music_cue": null
+    },
+    {
+      "id": "s14_guide_3",
+      "scene_type": "narration",
+      "content": "每段關係都在教我們一些事。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s14_silence_4",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s15_story_intro",
+      "scene_type": "narration",
+      "content": "關係裡常常有個故事。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s15_story_expand",
+      "scene_type": "prompt",
+      "content": "你告訴自己什麼？",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s16_story_patterns",
+      "scene_type": "narration",
+      "content": "「都是我的錯」「他根本不在乎」「我不值得」……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s16_story_expand",
+      "scene_type": "narration",
+      "content": "這些話是從什麼時候開始出現的？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s17_story_question",
+      "scene_type": "prompt",
+      "content": "這個故事，是事實，還是一種解讀？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s17_story_expand",
+      "scene_type": "narration",
+      "content": "故事可以被重新寫過。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s18_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 18,
+      "music_cue": null
+    },
+    {
+      "id": "s18_guide_1",
+      "scene_type": "narration",
+      "content": "溫柔地看著這個故事。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s18_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 18,
+      "music_cue": null
+    },
+    {
+      "id": "s18_guide_2",
+      "scene_type": "narration",
+      "content": "它保護過你，但現在你可以放下了。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s18_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 19,
+      "music_cue": null
+    },
+    {
+      "id": "s19_need_intro",
+      "scene_type": "narration",
+      "content": "這個情緒在告訴你，你需要什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s19_need_expand",
+      "scene_type": "narration",
+      "content": "情緒是信使，它帶來重要的訊息。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s20_need_question",
+      "scene_type": "prompt",
+      "content": "被理解、被尊重、被接納、空間、還是連結？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s20_need_expand",
+      "scene_type": "narration",
+      "content": "你的需求是正當的。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s21_need_unsaid",
+      "scene_type": "narration",
+      "content": "有沒有一句話，你一直想說但沒說出口？",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s21_need_expand",
+      "scene_type": "narration",
+      "content": "在這裡，你可以安全地說出來。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s22_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s22_guide_1",
+      "scene_type": "narration",
+      "content": "讓那句話在心中成形。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s22_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 15,
+      "music_cue": null
+    },
+    {
+      "id": "s22_guide_2",
+      "scene_type": "narration",
+      "content": "你的聲音值得被聽見。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s22_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s23_insight_intro",
+      "scene_type": "narration",
+      "content": "把剛剛看到的整理成一句話。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s23_insight_expand",
+      "scene_type": "narration",
+      "content": "不需要完美，先從一個想法開始。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s24_insight_template1",
+      "scene_type": "narration",
+      "content": "你可以用：在這段關係裡，我需要……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s24_insight_expand",
+      "scene_type": "narration",
+      "content": "讓這句話成為你的錨點。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s25_insight_template2",
+      "scene_type": "narration",
+      "content": "或：我一直沒說出口的是……",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s25_insight_expand",
+      "scene_type": "narration",
+      "content": "說出來是療癒的開始。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s26_silence_1",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s26_guide_1",
+      "scene_type": "narration",
+      "content": "讓洞見自然浮現。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s26_silence_2",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s26_guide_2",
+      "scene_type": "narration",
+      "content": "信任你內在的智慧。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s26_silence_3",
+      "scene_type": "silence",
+      "content": null,
+      "duration_seconds": 20,
+      "music_cue": null
+    },
+    {
+      "id": "s26_guide_3",
+      "scene_type": "narration",
+      "content": "你正在做的事很重要。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s27_insight_stuck",
+      "scene_type": "narration",
+      "content": "如果卡住，先寫：我不知道，但我感覺很複雜。也可以。",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s27_insight_expand",
+      "scene_type": "narration",
+      "content": "不知道也是一種誠實。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s28_action_intro",
+      "scene_type": "narration",
+      "content": "現在能做的最小一步是什麼？",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s28_action_expand",
+      "scene_type": "narration",
+      "content": "不用急，慢慢來。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s29_action_examples",
+      "scene_type": "narration",
+      "content": "寫下想說的話、給自己一個擁抱、或決定先不做任何事。",
+      "duration_seconds": 12,
+      "music_cue": null
+    },
+    {
+      "id": "s29_action_expand",
+      "scene_type": "narration",
+      "content": "有時候，最好的行動是先照顧自己。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s30_closure",
+      "scene_type": "narration",
+      "content": "關係需要時間。你不需要現在想通一切。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s30_closure_expand",
+      "scene_type": "narration",
+      "content": "照顧好自己就是第一步。",
+      "duration_seconds": 8,
+      "music_cue": null
+    },
+    {
+      "id": "s31_end",
+      "scene_type": "narration",
+      "content": "深吸一口氣……吐氣。",
+      "duration_seconds": 10,
+      "music_cue": null
+    },
+    {
+      "id": "s31_end_final",
+      "scene_type": "narration",
+      "content": "課程結束。帶著這份理解與溫柔，善待自己。",
+      "duration_seconds": 15,
+      "music_cue": {
+        "action": "fade_out",
+        "track": null,
+        "fade_duration_ms": 8000
+      }
+    }
+  ]
+}

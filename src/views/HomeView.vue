@@ -12,6 +12,7 @@ const topics = [
   { id: 'stress', label: '壓力' },
   { id: 'relationship', label: '關係' },
   { id: 'goal', label: '目標' },
+  { id: 'self_awareness', label: '自我覺察' },
 ];
 
 // 檢查 TTS 服務狀態
@@ -78,7 +79,7 @@ checkTtsService();
         @click="startCourse"
         class="btn-primary text-xl px-12 py-4 rounded-2xl"
       >
-        開始 10 分鐘
+        開始
       </button>
 
       <button

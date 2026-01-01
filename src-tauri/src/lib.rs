@@ -18,15 +18,16 @@ pub struct AppState {
     pub audio_player: Arc<AudioPlayer>,
     pub tts_manager: Arc<TtsManager>,
     pub course_engine: Arc<CourseEngine>,
+    pub resource_dir: Option<PathBuf>,
 }
 
 impl AppState {
-    pub fn new(app_data_dir: PathBuf) -> Result<Self, Box<dyn std::error::Error>> {
+    pub fn new(app_data_dir: PathBuf, resource_dir: Option<PathBuf>) -> Result<Self, Box<dyn std::error::Error>> {
         // 確保資料目錄存在
         std::fs::create_dir_all(&app_data_dir)?;
 
         // 載入配置
-        let config = Config::load(&app_data_dir);
+        let config = Config::load(&app_data_dir, resource_dir.as_ref());
 
         // 初始化資料庫
         let db_path = app_data_dir.join("life_heart.db");
@@ -56,6 +57,7 @@ impl AppState {
             audio_player,
             tts_manager,
             course_engine,
+            resource_dir,
         })
     }
 }
@@ -69,8 +71,11 @@ pub fn run() {
             let app_data_dir = app.path().app_data_dir()
                 .expect("Failed to get app data directory");
 
+            // 獲取資源目錄（Android 上是 assets 目錄）
+            let resource_dir = app.path().resource_dir().ok();
+
             // 初始化應用狀態
-            let state = AppState::new(app_data_dir)
+            let state = AppState::new(app_data_dir, resource_dir)
                 .expect("Failed to initialize app state");
 
             app.manage(state);
