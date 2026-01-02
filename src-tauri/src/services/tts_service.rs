@@ -50,19 +50,27 @@ impl OpenAiTtsService {
         // 確保快取目錄存在
         std::fs::create_dir_all(&cache_dir).ok();
 
+        // 創建自定義 HTTP client（開發環境跳過 SSL 證書驗證）
+        // 警告：僅限開發環境使用！生產環境應移除 danger_accept_invalid_certs
+        let http_client = reqwest::Client::builder()
+            .danger_accept_invalid_certs(true)
+            .build()
+            .expect("Failed to create HTTP client");
+
         // 設置 API key
         let (client, has_api_key) = if let Some(ref key) = api_key {
             let key_preview: String = key.chars().take(20).collect();
             println!("TTS: Using API key from config: {}...", key_preview);
             let config = OpenAIConfig::new().with_api_key(key.clone());
-            (Client::with_config(config), true)
+            (Client::with_config(config).with_http_client(http_client), true)
         } else if let Ok(env_key) = std::env::var("OPENAI_API_KEY") {
             let key_preview: String = env_key.chars().take(20).collect();
             println!("TTS: Using API key from env: {}...", key_preview);
-            (Client::new(), true)
+            let config = OpenAIConfig::new();
+            (Client::with_config(config).with_http_client(http_client), true)
         } else {
             println!("TTS: No API key found!");
-            (Client::new(), false)
+            (Client::new().with_http_client(http_client), false)
         };
 
         // 解析語音

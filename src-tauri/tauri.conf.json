@@ -34,9 +34,6 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "resources": [
-      "assets/**/*",
-      "config.toml"
-    ]
+    "resources": []
   }
 }

@@ -30,11 +30,14 @@ tokio = { version = "1", features = ["full"] }
 # 資料庫
 rusqlite = { version = "0.31", features = ["bundled"] }
 
-# 音訊播放（MVP 階段暫不使用，由前端處理）
-# rodio = "0.19"
+# 音訊播放
+rodio = "0.19"
 
 # OpenAI TTS API
 async-openai = "0.27"
+
+# HTTP client（用於自定義 SSL 設定）
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
 
 # SHA256 快取鍵
 sha2 = "0.10"

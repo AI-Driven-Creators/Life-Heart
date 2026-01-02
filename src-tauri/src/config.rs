@@ -1,6 +1,9 @@
 use serde::Deserialize;
 use std::path::PathBuf;
 
+// 編譯時嵌入 config.toml
+const EMBEDDED_CONFIG: &str = include_str!("../config.toml");
+
 #[derive(Debug, Deserialize, Default)]
 pub struct Config {
     #[serde(default)]
@@ -26,12 +29,16 @@ fn default_model() -> String {
 
 impl Config {
     /// 從 config.toml 載入配置
-    /// 優先順序: 1. 當前目錄 2. resource_dir 3. app_data_dir
+    /// 優先順序: 1. 嵌入的配置 2. 當前目錄 3. resource_dir 4. app_data_dir
     pub fn load(app_data_dir: &PathBuf, resource_dir: Option<&PathBuf>) -> Self {
-        // 優先從當前工作目錄載入（開發時方便）
-        let local_config = PathBuf::from("config.toml");
+        // 優先使用編譯時嵌入的配置
+        if let Ok(config) = toml::from_str::<Config>(EMBEDDED_CONFIG) {
+            println!("Config: Loaded from embedded config");
+            return config;
+        }
 
-        // 嘗試的路徑順序
+        // Fallback: 從文件系統讀取
+        let local_config = PathBuf::from("config.toml");
         let paths_to_try: Vec<PathBuf> = vec![
             local_config,
             resource_dir.map(|p| p.join("config.toml")).unwrap_or_default(),
@@ -60,7 +67,6 @@ impl Config {
         }
 
         println!("Config: No config.toml found, using defaults");
-        // 創建範例配置文件到 app_data_dir
         Self::create_example_config(&app_data_dir.join("config.toml"));
 
         Config::default()

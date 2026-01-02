@@ -20,7 +20,12 @@
       "Bash(cmd.exe /c buildapk.bat)",
       "Bash(cmd.exe /c \"D:\\\\lifeup\\\\life_heart\\\\buildapk.bat\")",
       "Bash(ANDROID_HOME=\"C:/Users/User/AppData/Local/Android/Sdk\" JAVA_HOME=\"C:/Program Files/Eclipse Adoptium/jdk-21.0.7.6-hotspot\" ./gradlew:*)",
-      "Bash(unzip:*)"
+      "Bash(unzip:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(wc:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(cat:*)"
     ]
   }
 }

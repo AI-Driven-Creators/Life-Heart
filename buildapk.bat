@@ -43,14 +43,14 @@ if %ERRORLEVEL% neq 0 (
 echo .so file copied.
 
 echo.
-echo Step 3: Copying assets to Android...
+echo Step 3: Copying music from dist to Android...
 echo ----------------------------------------
-if not exist "src-tauri\gen\android\app\src\main\assets" (
-    mkdir "src-tauri\gen\android\app\src\main\assets"
+if not exist "src-tauri\gen\android\app\src\main\assets\music" (
+    mkdir "src-tauri\gen\android\app\src\main\assets\music"
 )
-copy /Y "src-tauri\config.toml" "src-tauri\gen\android\app\src\main\assets\" >nul
-xcopy /E /Y /I /Q "src-tauri\assets\*" "src-tauri\gen\android\app\src\main\assets\"
-echo Assets copied.
+REM 從 dist 複製 music（由 Vite 從 public 打包）
+xcopy /E /Y /I /Q "dist\music\*" "src-tauri\gen\android\app\src\main\assets\music\"
+echo Music copied from dist.
 
 echo.
 echo Step 4: Building APK with Gradle...

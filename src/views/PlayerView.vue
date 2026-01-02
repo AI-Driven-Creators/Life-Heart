@@ -152,15 +152,15 @@ function stopCurrentAudio() {
 
 // ===== 背景音樂功能 =====
 
-// 載入音樂檔案列表
+// 載入音樂檔案列表（直接使用 public 目錄，Android 相容）
 async function loadMusicFiles() {
-  try {
-    const files = await invoke<string[]>('get_music_files');
-    musicFiles.value = files;
-    console.log('Music files loaded:', files);
-  } catch (e) {
-    console.error('Failed to load music files:', e);
-  }
+  // 硬編碼音樂檔案列表（放在 public/music/ 目錄）
+  musicFiles.value = [
+    'relaxing-electronic-ambient-music-354471.mp3',
+    'sleep-meditation-background-music-437696.mp3',
+    'solitude-dark-ambient-music-354468.mp3',
+  ];
+  console.log('Music files loaded:', musicFiles.value);
 }
 
 // 播放指定索引的音樂
@@ -177,7 +177,6 @@ async function playMusicTrack(index: number) {
 
   try {
     console.log(`Loading music track: ${filename}`);
-    const base64Data = await invoke<string>('get_music_file_data', { filename });
 
     // 清理上一首
     if (musicAudio) {
@@ -193,12 +192,8 @@ async function playMusicTrack(index: number) {
       musicUrl = null;
     }
 
-    // 使用 Blob URL + audio/mpeg（Android WebView 不吃 data:audio/mp3）
-    const bytes = base64ToUint8Array(base64Data);
-    const blob = new Blob([bytes], { type: 'audio/mpeg' });
-    musicUrl = URL.createObjectURL(blob);
-
-    musicAudio = new Audio(musicUrl);
+    // 直接使用 public 目錄的 URL（Android 相容）
+    musicAudio = new Audio(`/music/${filename}`);
     musicAudio.preload = 'auto';
     // @ts-ignore（某些 TS 設定會抱怨）
     musicAudio.playsInline = true;

@@ -8,7 +8,7 @@ pub mod commands;
 pub mod db;
 pub mod config;
 
-use services::{AudioPlayer, TtsManager, OpenAiTtsService, CourseEngine};
+use services::{AudioPlayer, TtsManager, OpenAiTtsService, CourseEngine, MusicPlayer};
 use db::Database;
 use config::Config;
 
@@ -18,6 +18,7 @@ pub struct AppState {
     pub audio_player: Arc<AudioPlayer>,
     pub tts_manager: Arc<TtsManager>,
     pub course_engine: Arc<CourseEngine>,
+    pub music_player: Arc<MusicPlayer>,
     pub resource_dir: Option<PathBuf>,
 }
 
@@ -52,11 +53,16 @@ impl AppState {
             Arc::clone(&tts_manager),
         ));
 
+        // 初始化背景音樂播放器
+        let music_player = Arc::new(MusicPlayer::new()?);
+        music_player.set_resource_dir(resource_dir.clone());
+
         Ok(Self {
             database,
             audio_player,
             tts_manager,
             course_engine,
+            music_player,
             resource_dir,
         })
     }
@@ -94,6 +100,13 @@ pub fn run() {
             commands::get_audio_state,
             commands::get_music_files,
             commands::get_music_file_data,
+            // 背景音樂播放器命令
+            commands::music_play,
+            commands::music_pause,
+            commands::music_resume,
+            commands::music_stop,
+            commands::music_set_volume,
+            commands::music_get_state,
             // TTS 命令
             commands::check_tts_service,
             commands::synthesize_speech,
