@@ -43,17 +43,7 @@ if %ERRORLEVEL% neq 0 (
 echo .so file copied.
 
 echo.
-echo Step 3: Copying music from dist to Android...
-echo ----------------------------------------
-if not exist "src-tauri\gen\android\app\src\main\assets\music" (
-    mkdir "src-tauri\gen\android\app\src\main\assets\music"
-)
-REM 從 dist 複製 music（由 Vite 從 public 打包）
-xcopy /E /Y /I /Q "dist\music\*" "src-tauri\gen\android\app\src\main\assets\music\"
-echo Music copied from dist.
-
-echo.
-echo Step 4: Building APK with Gradle...
+echo Step 3: Building APK with Gradle...
 echo ----------------------------------------
 cd /d "%SCRIPT_DIR%src-tauri\gen\android"
 

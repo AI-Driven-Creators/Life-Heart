@@ -1,6 +1,6 @@
 [package]
 name = "life-heart"
-version = "0.1.1"
+version = "0.1.2"
 description = "沉浸式 AI 心靈課程 - 自我覺察應用"
 authors = ["you"]
 edition = "2021"
